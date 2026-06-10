@@ -1,0 +1,34 @@
+{
+    "ar": {
+        "siteTitle": "دليل خيبر السياحي",
+        "welcome": "استكشف جمال خيبر التاريخي",
+        "welcomeSubtitle": "اكتشف المواقع الأثرية والطبيعة الخلابة في إحدى أعرق مدن الجزيرة العربية",
+        "destinationsTitle": "الأماكن السياحية في خيبر",
+        "destinationsSubtitle": "اختر الأماكن التي ترغب في زيارتها خلال رحلتك",
+        "mapTitle": "الخريطة التفاعلية لمدينة خيبر",
+        "mapSubtitle": "استخدم الخريطة للتنقل بين المعالم ورؤية المسارات المقترحة",
+        "itineraryTitle": "خطط رحلتك المثالية",
+        "itinerarySubtitle": "أنشئ جدولاً زمنياً لزيارتك بناءً على تفضيلاتك",
+        "servicesTitle": "خدماتنا للزوار",
+        "servicesSubtitle": "نقدم مجموعة متنوعة من الخدمات لتجربة سياحية لا تُنسى",
+        "aboutTitle": "عن مدينة خيبر",
+        "aboutText": "خيبر هي مدينة تاريخية تقع في منطقة المدينة المنورة في المملكة العربية السعودية. تشتهر بواحاتها الخضراء وقلاعها التاريخية وآثارها التي تعود إلى العصور الإسلامية الأولى. كانت خيبر موطنًا للعديد من الحضارات عبر التاريخ وهي اليوم وجهة سياحية مهمة تجمع بين التاريخ والطبيعة الخلابة.",
+        "footerDescription": "دليل سياحي متكامل لاستكشاف جمال خيبر التاريخي والطبيعي"
+    },
+    "en": {
+        "siteTitle": "Khaibar Tourist Guide",
+        "welcome": "Explore the Historical Beauty of Khaibar",
+        "welcomeSubtitle": "Discover archaeological sites and scenic nature in one of the oldest cities in the Arabian Peninsula",
+        "destinationsTitle": "Tourist Destinations in Khaibar",
+        "destinationsSubtitle": "Choose the places you want to visit during your trip",
+        "mapTitle": "Interactive Map of Khaibar City",
+        "mapSubtitle": "Use the map to navigate between landmarks and view suggested routes",
+        "itineraryTitle": "Plan Your Perfect Trip",
+        "itinerarySubtitle": "Create a timeline for your visit based on your preferences",
+        "servicesTitle": "Our Services for Visitors",
+        "servicesSubtitle": "We offer a variety of services for an unforgettable tourism experience",
+        "aboutTitle": "About Khaibar City",
+        "aboutText": "Khaibar is a historical city located in the Medina region of Saudi Arabia. It is famous for its green oases, historical forts, and relics dating back to the early Islamic eras. Khaibar has been home to many civilizations throughout history and is today an important tourist destination that combines history and scenic nature.",
+        "footerDescription": "Comprehensive tourist guide to explore the historical and natural beauty of Khaibar"
+    }
+}

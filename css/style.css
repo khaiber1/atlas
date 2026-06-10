@@ -1,0 +1,1216 @@
+/* إعدادات عامة */
+:root {
+    --primary-color: #1a5fb4;
+    --primary-dark: #0d4a8f;
+    --secondary-color: #26a269;
+    --dark-bg: #0f172a;
+    --darker-bg: #0a0f1c;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --highlight-color: #f59e0b;
+}
+
+/* أنماط اللغة الإنجليزية (LTR) */
+[dir="ltr"] {
+    text-align: left;
+}
+
+[dir="ltr"] .navbar .nav-menu {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+[dir="ltr"] .form-group select {
+    padding-right: 1rem;
+    padding-left: 2.5rem;
+}
+
+[dir="ltr"] .map-legend .legend-item,
+[dir="ltr"] .about-facts li {
+    text-align: left;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+[lang="en"] body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* شريط التنقل */
+.navbar {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo i {
+    margin-left: 0.5rem;
+    color: var(--highlight-color);
+}
+
+.logo-text .highlight {
+    color: var(--highlight-color);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.5rem;
+    margin-right: auto;
+    margin-left: 2rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--highlight-color);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* زر جوجل ماب في التنقل */
+.google-maps-btn {
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.google-maps-btn:hover {
+    background: linear-gradient(135deg, #3367d6, #2e8b57);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.google-maps-btn i {
+    font-size: 16px;
+}
+
+.google-maps-btn .btn-text {
+    display: inline;
+}
+
+.language-switcher {
+    position: relative;
+}
+
+.lang-btn {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.lang-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* القسم الرئيسي */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(10, 15, 28, 0.8), rgba(10, 15, 28, 0.9)), 
+    url('../images/hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.hero-overlay {
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* الأقسام العامة */
+.section {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* قسم الأماكن السياحية */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.destination-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.destination-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.destination-content {
+    padding: 1.5rem;
+}
+
+.destination-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.destination-description {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.destination-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.destination-type {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.destination-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.destination-checkbox input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.destination-checkbox span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.destinations-summary {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.destinations-summary h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-dark);
+}
+
+.secondary-button {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.secondary-button:hover {
+    background-color: var(--border-color);
+}
+
+/* قسم الخريطة */
+.map-section {
+    background-color: var(--darker-bg);
+}
+
+.map-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.map-view {
+    height: 500px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.map-controls {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.map-legend, .route-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.map-legend h4, .route-info h4 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-color.historical {
+    background-color: #8b5cf6;
+}
+
+.legend-color.natural {
+    background-color: #10b981;
+}
+
+.legend-color.route {
+    background-color: #f59e0b;
+}
+
+.route-info p {
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.route-info span {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* أزرار جوجل ماب في قسم الخريطة */
+.google-maps-btn-inline {
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    width: 100%;
+    justify-content: center;
+    margin-top: 15px;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.google-maps-btn-inline:hover {
+    background: linear-gradient(135deg, #3367d6, #2e8b57);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.google-maps-legend-item {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.google-maps-route-btn {
+    background: #34a853;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.google-maps-route-btn:hover {
+    background: #2e8b57;
+    transform: translateY(-2px);
+}
+
+/* صف الأزرار تحت الخريطة */
+.map-buttons-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.map-buttons-row .primary-button,
+.map-buttons-row .secondary-button {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.google-maps-btn-large {
+    flex: 2;
+    min-width: 250px;
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.google-maps-btn-large:hover {
+    background: linear-gradient(135deg, #3367d6, #2e8b57);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.google-maps-btn-large i {
+    font-size: 18px;
+}
+
+/* خيارات جوجل ماب */
+.google-maps-options {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 25px;
+    border: 1px solid var(--border-color);
+}
+
+.google-maps-options h4 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.google-maps-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.gmaps-option-btn {
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.gmaps-option-btn:hover {
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-color: transparent;
+}
+
+.gmaps-option-btn i {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.gmaps-option-btn span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* قسم تخطيط الرحلة */
+.itinerary-planner {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.planner-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.itinerary-output {
+    background-color: var(--dark-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.itinerary-output h3 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.itinerary-list {
+    min-height: 200px;
+}
+
+.itinerary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.itinerary-item:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.placeholder-text {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 3rem 0;
+}
+
+/* قسم الخدمات */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.service-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--highlight-color);
+    margin-bottom: 1rem;
+}
+
+.service-card h3 {
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.service-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* قسم عن خيبر */
+.about-content {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-text {
+    flex: 2;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.about-text h3 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.about-facts {
+    list-style-type: none;
+}
+
+.about-facts li {
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    padding-right: 1.5rem;
+    position: relative;
+}
+
+.about-facts li:before {
+    content: "•";
+    color: var(--highlight-color);
+    position: absolute;
+    right: 0;
+}
+
+.about-facts strong {
+    color: var(--text-primary);
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+/* تذييل الصفحة */
+.footer {
+    background-color: var(--darker-bg);
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-logo, .footer-links, .footer-contact {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-logo .logo {
+    margin-bottom: 1rem;
+    justify-content: flex-start;
+}
+
+.footer-description {
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.footer-links h4, .footer-contact h4 {
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--text-primary);
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.footer-contact i {
+    color: var(--highlight-color);
+    width: 20px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* الزر العائم للجوال */
+.floating-google-maps-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 999;
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.floating-google-maps-btn:hover {
+    width: 180px;
+    border-radius: 50px;
+    justify-content: flex-start;
+    padding-left: 20px;
+}
+
+.floating-google-maps-btn .floating-btn-text {
+    display: none;
+    margin-right: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.floating-google-maps-btn:hover .floating-btn-text {
+    display: inline;
+    animation: fadeIn 0.3s ease;
+}
+
+.floating-google-maps-btn i {
+    font-size: 20px;
+    min-width: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* أنماط الخريطة التفاعلية */
+.leaflet-container {
+    font-family: 'Cairo', sans-serif !important;
+    z-index: 1;
+}
+
+/* التكيف مع الشاشات الصغيرة */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .about-image {
+        order: -1;
+    }
+    
+    .section {
+        padding: 3rem 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: var(--dark-bg);
+        flex-direction: column;
+        padding: 1rem;
+        border-top: 1px solid var(--border-color);
+        box-shadow: 0 4px 12px var(--shadow-color);
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-controls .google-maps-btn .btn-text {
+        display: none;
+    }
+    
+    .nav-controls .google-maps-btn {
+        padding: 8px;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .map-controls {
+        flex-direction: column;
+    }
+    
+    .planner-controls {
+        flex-direction: column;
+    }
+    
+    .form-group {
+        min-width: 100%;
+    }
+    
+    .map-buttons-row {
+        flex-direction: column;
+    }
+    
+    .map-buttons-row .primary-button,
+    .map-buttons-row .secondary-button,
+    .google-maps-btn-large {
+        min-width: 100%;
+        width: 100%;
+    }
+    
+    .google-maps-buttons-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .floating-google-maps-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .floating-google-maps-btn .floating-btn-text {
+        display: none;
+    }
+    
+    .floating-google-maps-btn:hover {
+        width: 60px;
+        padding-left: 0;
+    }
+    
+    .floating-google-maps-btn:hover .floating-btn-text {
+        display: none;
+    }
+}
+
+/* تحسينات الطباعة */
+@media print {
+    .navbar, .floating-google-maps-btn {
+        display: none;
+    }
+    
+    .hero-section {
+        height: auto;
+        margin-top: 0;
+    }
+    
+    .map-view {
+        height: 300px;
+    }
+}
+/* أضف هذه الأنماط في ملف CSS الرئيسي */
+.search-control {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin: 10px;
+}
+
+.search-container {
+    display: flex;
+    gap: 8px;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.search-container button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.search-results {
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-top: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.result-item:hover {
+    background: #f9fafb;
+}
+
+.result-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-left: 10px;
+}
+
+.result-info {
+    flex: 1;
+}
+
+.result-info strong {
+    display: block;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.result-info p {
+    margin: 3px 0 0 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.no-results {
+    padding: 20px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.no-results i {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* الزر المميز - أطلس خيبر */
+.atlas-special {
+    background: linear-gradient(145deg, #8B4513, #A0522D) !important;
+    color: white !important;
+    border-radius: 30px !important;
+    padding: 8px 20px !important;
+    margin: 0 5px !important;
+    border: 2px solid #FFD700 !important;
+    box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4) !important;
+    font-weight: bold !important;
+    font-size: 1.1rem !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+.atlas-special:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6) !important;
+    background: linear-gradient(145deg, #9B5523, #B85E1A) !important;
+    border-color: #FFA500 !important;
+}
+
+.atlas-special:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+/* تأثير إضاءة خلفية */
+.atlas-special::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.atlas-special:hover::before {
+    left: 100%;
+}
+
+/* إضافة رمز قبل النص */
+.atlas-special::after {
+    content: " 🗺️";
+    font-size: 1.1rem;
+    margin-left: 5px;
+}
+
+/* للنسخة الإنجليزية (لضبط اتجاه الرمز) */
+[dir="ltr"] .atlas-special::after {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+/* تأثير نبض بسيط */
+@keyframes pulse {
+    0% { box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4); }
+    50% { box-shadow: 0 4px 25px rgba(255, 215, 0, 0.8); }
+    100% { box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4); }
+}
+
+.atlas-special {
+    animation: pulse 2s infinite;
+}
+
+/* تمييز إضافي للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .atlas-special {
+        padding: 6px 15px !important;
+        font-size: 1rem !important;
+        margin: 0 2px !important;
+    }
+}

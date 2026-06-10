@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الرسالة العلمية | أطلس خيبر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Segoe UI', 'Amiri', 'Traditional Arabic', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* البطاقة الرئيسية */
+        .thesis-card {
+            max-width: 850px;
+            width: 100%;
+            background: linear-gradient(145deg, #fef9e8 0%, #f5ebd2 100%);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 163, 115, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .thesis-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* الهيدر - الشعار والعنوان */
+        .card-header {
+            background: linear-gradient(135deg, #8b0000, #c41e3a, #8b0000);
+            padding: 30px 30px 25px;
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid #d4a373;
+        }
+
+        .university-logo {
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .university-logo svg {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .card-header h2 {
+            color: #ffd966;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .card-header h3 {
+            color: #f5e6d3;
+            font-size: 1.2rem;
+            margin-top: 8px;
+            font-weight: normal;
+        }
+
+        .studies-badge {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #ffd966;
+        }
+
+        /* محتوى البطاقة */
+        .card-body {
+            padding: 35px;
+        }
+
+        /* عنوان الرسالة */
+        .thesis-title {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 2px solid #d4a373;
+            padding-bottom: 20px;
+        }
+
+        .thesis-title-ar {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #5c3e1f;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .thesis-title-en {
+            font-size: 1.2rem;
+            color: #8b5a2b;
+            direction: ltr;
+            font-style: italic;
+        }
+
+        .degree-text {
+            background: linear-gradient(45deg, #f0e6d2, #e8d8be);
+            padding: 12px;
+            border-radius: 60px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #4a2a0e;
+            border-right: 4px solid #c41e3a;
+            border-left: 4px solid #c41e3a;
+        }
+
+        /* شبكة المعلومات */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px 15px;
+            margin: 25px 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #8b0000;
+            font-size: 1.05rem;
+            background: #f0e6d2;
+            padding: 12px 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #d4a373;
+        }
+
+        .info-value {
+            color: #2c1810;
+            font-size: 1.05rem;
+            padding: 12px 15px;
+            background: #fffaf0;
+            border-radius: 15px;
+            border: 1px solid #e0c8a8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .info-value strong {
+            color: #8b5a2b;
+        }
+
+        /* قسم الإشراف */
+        .supervisor-section {
+            background: linear-gradient(135deg, #f5e6d3, #ede0cb);
+            border-radius: 25px;
+            padding: 20px;
+            margin: 25px 0;
+            border: 1px solid #d4a373;
+        }
+
+        .supervisor-title {
+            font-size: 1.3rem;
+            color: #f115b6;
+            border-right: 4px solid #d4a373;
+            padding-right: 15px;
+            margin-bottom: 20px;
+        }
+
+        .supervisor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .supervisor-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #d4a373;
+        }
+
+        .supervisor-label {
+            font-weight: bold;
+            color: #5c3e1f;
+            min-width: 130px;
+        }
+
+        .supervisor-name {
+            font-size: 1.1rem;
+            color: #2c1810;
+        }
+
+        .supervisor-title-ar {
+            color: #8b5a2b;
+            font-style: normal;
+        }
+
+        /* قسم التاريخ */
+        .date-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #d4a373;
+        }
+
+        .date-box {
+            background: linear-gradient(45deg, #d51b88, #c41e3a);
+            color: #ffd966;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .date-box .date {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .date-box .label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .kingdom-badge {
+            background: #2c5f2d;
+            color: #ffd966;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-align: center;
+            flex: 1;
+            font-weight: bold;
+        }
+
+        /* زر العودة للأطلس */
+        .back-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-atlas {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #5c3e1f, #8b5a2b);
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid #ffd966;
+        }
+
+        .btn-atlas:hover {
+            background: linear-gradient(45deg, #6b4a28, #9b6a3a);
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* تذييل البطاقة */
+        .card-footer {
+            background: #2c1e0e;
+            padding: 15px;
+            text-align: center;
+            color: #e6b17e;
+            font-size: 0.8rem;
+            border-top: 1px solid #d4a373;
+        }
+
+        /* أيقونات صغيرة */
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        /* تحسينات الجوال */
+        @media (max-width: 650px) {
+            .card-body {
+                padding: 20px;
+            }
+            
+            .thesis-title-ar {
+                font-size: 1.3rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .info-label {
+                text-align: center;
+            }
+            
+            .date-section {
+                flex-direction: column;
+            }
+            
+            .date-box, .kingdom-badge {
+                width: 100%;
+            }
+            
+            .card-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .card-header h3 {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* أنيميشن خفيف */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .thesis-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="thesis-card">
+        <!-- الهيدر -->
+        <div class="card-header">
+
+            <img src="images/ksu-logo.png" alt="شعار جامعة الملك سعود">
+            <h2>جامعة الملك سعود</h2>
+            <h3>عمادة الدراسات العليا</h3>
+            <h3>كلية العلوم الإنسانية والاجتماعية – قسم الجغرافيا</h3>
+            <div class="studies-badge">دراسات عليا | ماجستير جغرافيا</div>
+        </div>
+
+        <!-- محتوى البطاقة -->
+        <div class="card-body">
+            <!-- عنوان الرسالة -->
+            <div class="thesis-title">
+                <div class="thesis-title-ar">
+                    تصميم وإنتاج أطلس سياحي إلكتروني لمحافظة خيبر
+                </div>
+                <div class="thesis-title-en">
+                    Design and Production of an Electronic Tourist Atlas for Khaybar Governorate
+                </div>
+            </div>
+
+            <!-- نص الدرجة العلمية -->
+            <div class="degree-text">
+                📜 قدمت هذه الرسالة استكمالاً لمتطلبات الحصول على درجة الماجستير في الجغرافيا
+            </div>
+
+            <!-- معلومات الطالب -->
+            <div class="info-grid">
+                <div class="info-label">👩‍🎓 إعداد الطالبة</div>
+                <div class="info-value"><strong>هتون عيد الخيبري</strong></div>
+                
+                <div class="info-label">📘 الرقم الجامعي</div>
+                <div class="info-value">443203994</div>
+            </div>
+
+            <!-- المالك والسنة -->
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin: 15px 0;">
+                <div style="background: #e8d8be; padding: 10px 20px; border-radius: 15px; text-align: center; flex: 1;">
+                    <div style="color: #8b0000; font-weight: bold;">المالكة</div>
+                    <div style="color: #2c1810; font-size: 1.1rem;">هتون عيد الخيبري</div>
+                </div>
+                <div style="background: #e8d8be; padding: 10px 20px; border-radius: 15px; text-align: center; flex: 1;">
+                    <div style="color: #8b0000; font-weight: bold;">العام الدراسي</div>
+                    <div style="color: #2c1810; font-size: 1.1rem;">1447هـ / 2026م</div>
+                </div>
+            </div>
+
+            <!-- قسم الإشراف -->
+            <div class="supervisor-section">
+                <div class="supervisor-title">👩‍🏫 إشراف</div>
+                <div class="supervisor-info">
+                    <div class="supervisor-item">
+                        <span class="supervisor-label">الدكتورة:</span>
+                        <span class="supervisor-name">سلافة صلاح الدين عبد القادر حاج الصافي</span>
+                    </div>
+                    <div class="supervisor-item">
+                        <span class="supervisor-label">المنصب:</span>
+                        <span class="supervisor-title-ar">أستاذ مشارك في قسم الجغرافيا</span>
+                    </div>
+                    <div class="supervisor-item">
+                        <span class="supervisor-label">الكلية:</span>
+                        <span>كلية العلوم الإنسانية والاجتماعية – جامعة الملك سعود</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التواريخ والمملكة -->
+            <div class="date-section">
+                <div class="date-box">
+                    <div class="date">1447هـ</div>
+                    <div class="label">السنة الهجرية</div>
+                </div>
+                <div class="date-box">
+                    <div class="date">2026م</div>
+                    <div class="label">السنة الميلادية</div>
+                </div>
+                <div class="kingdom-badge">
+                    🇸🇦 المملكة العربية السعودية
+                </div>
+            </div>
+
+            <!-- زر العودة للأطلس -->
+            <div class="back-button">
+                <a href="atlas.html" class="btn-atlas">
+                    🗺️ العودة إلى أطلس خيبر السياحي
+                </a>
+                <a href="../index.html" class="btn-atlas">
+                    🗺️ العودة إلى  الصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+
+        <!-- تذييل -->
+        <div class="card-footer">
+            كلية العلوم الإنسانية والاجتماعية – قسم الجغرافيا | عمادة الدراسات العليا – جامعة الملك سعود
+        </div>
+    </div>
+</body>
+</html>

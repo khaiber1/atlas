@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل خيبر السياحي | Khaibar Tourist Guide</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <span class="logo-text">
+                    <span data-lang="ar">خيبر<span class="highlight">السياحية</span></span>
+                    <span data-lang="en" style="display:none;">Khaibar<span class="highlight">Tourism</span></span>
+                </span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-lang="ar">الرئيسية</a>
+                <a href="#destinations" class="nav-link" data-lang="ar">الأماكن السياحية</a>
+                <a href="#map" class="nav-link" data-lang="ar">الخريطة التفاعلية</a>
+                <a href="#services" class="nav-link" data-lang="ar">خدماتنا</a>
+                <a href="atlas/atlas.html" class="nav-link atlas-special" data-lang="ar">📜أطلس خيبر</a>
+                <a href="#about" class="nav-link" data-lang="ar">عن خيبر</a>
+                <a href="atlas/thesis-info.html"  class="nav-link" data-lang="ar">معلومات الرسالة </a>
+
+                
+                <!-- النصوص الإنجليزية -->
+                <a href="#home" class="nav-link" data-lang="en" style="display:none;">Home</a>
+                <a href="#destinations" class="nav-link" data-lang="en" style="display:none;">Destinations</a>
+                <a href="#map" class="nav-link" data-lang="en" style="display:none;">Interactive Map</a>
+                <a href="#services" class="nav-link" data-lang="en" style="display:none;">Services</a>
+                <a href="atlas/atlas.html" class="nav-link atlas-special" data-lang="en" style="display:none;">📜Atlas </a>
+                <a href="#about" class="nav-link" data-lang="en" style="display:none;">About Khaibar</a>
+            </div>
+            
+            <div class="nav-controls">
+                <!-- زر تبديل اللغة -->
+                <div class="language-switcher">
+                    <button id="langToggle" class="lang-btn">
+                        <span class="lang-flag">🇸🇦</span>
+                        <span class="lang-text" data-lang="ar">العربية</span>
+                        <span class="lang-text" data-lang="en" style="display:none;">English</span>
+                    </button>
+                </div>
+                
+                <!-- زر القائمة للجوال -->
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span data-lang="ar">استكشف جمال خيبر التاريخي</span>
+                    <span data-lang="en" style="display:none;">Explore the Historical Beauty of Khaibar</span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span data-lang="ar">اكتشف المواقع الأثرية والطبيعة الخلابة في إحدى أعرق مدن الجزيرة العربية</span>
+                    <span data-lang="en" style="display:none;">Discover archaeological sites and scenic nature in one of the oldest cities in the Arabian Peninsula</span>
+                </p>
+                <a href="#destinations" class="cta-button">
+                    <span data-lang="ar">ابدأ رحلتك</span>
+                    <span data-lang="en" style="display:none;">Start Your Journey</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأماكن السياحية -->
+    <section id="destinations" class="section destinations-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span data-lang="ar">الأماكن السياحية في خيبر</span>
+                <span data-lang="en" style="display:none;">Tourist Destinations in Khaibar</span>
+            </h2>
+            
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- سيتم تعبئة الأماكن سياحياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخريطة التفاعلية -->
+    <section id="map" class="section map-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span data-lang="ar">الخريطة التفاعلية لمدينة خيبر</span>
+                <span data-lang="en" style="display:none;">Interactive Map of Khaibar City</span>
+            </h2>
+            <p class="section-subtitle">
+                <span data-lang="ar">استخدم الخريطة للتنقل بين المعالم</span>
+                <span data-lang="en" style="display:none;">Use the map to navigate between landmarks</span>
+            </p>
+            
+            <div class="map-container">
+                <div id="mapView" class="map-view"></div>
+                
+                <div class="map-controls">
+                    <div class="map-legend">
+                        <h4>
+                            <span data-lang="ar">مفتاح الخريطة</span>
+                            <span data-lang="en" style="display:none;">Map Legend</span>
+                        </h4>
+                        <div class="legend-item">
+                            <span class="legend-color historical"></span>
+                            <span data-lang="ar">مواقع تاريخية</span>
+                            <span data-lang="en" style="display:none;">Historical Sites</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color natural"></span>
+                            <span data-lang="ar">معالم طبيعية</span>
+                            <span data-lang="en" style="display:none;">Natural Landmarks</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- صف الأزرار تحت الخريطة -->
+                <div class="map-buttons-row">
+                    <button id="generateRouteMap" class="primary-button" style="display: none;">
+                        <span data-lang="ar">توليد المسار على الخريطة</span>
+                        <span data-lang="en" style="display:none;">Generate Route on Map</span>
+                    </button>
+                    
+                    <button id="clearRoute" class="secondary-button" style="display: none;">
+                        <span data-lang="ar">مسح المسار</span>
+                        <span data-lang="en" style="display:none;">Clear Route</span>
+                    </button>
+                </div>
+                
+                <!-- خيارات جوجل ماب الإضافية -->
+                <div class="google-maps-options">
+                    <h4>
+                        <span data-lang="ar">خيارات جوجل ماب</span>
+                        <span data-lang="en" style="display:none;">Google Maps Options</span>
+                    </h4>
+                    
+                    <div class="google-maps-buttons-grid">
+                        <button class="gmaps-option-btn" data-action="view">
+                            <i class="fas fa-map"></i>
+                            <span data-lang="ar">عرض خيبر</span>
+                            <span data-lang="en" style="display:none;">View Khaibar</span>
+                        </button>
+                        
+                        <button class="gmaps-option-btn" data-action="search">
+                            <i class="fas fa-search"></i>
+                            <span data-lang="ar">بحث في خيبر</span>
+                            <span data-lang="en" style="display:none;">Search in Khaibar</span>
+                        </button>
+                        
+                        <button class="gmaps-option-btn" data-action="directions">
+                            <i class="fas fa-directions"></i>
+                            <span data-lang="ar">إرشادات القيادة</span>
+                            <span data-lang="en" style="display:none;">Driving Directions</span>
+                        </button>
+                        
+                        <button class="gmaps-option-btn" data-action="satellite">
+                            <i class="fas fa-satellite"></i>
+                            <span data-lang="ar">صور الأقمار</span>
+                            <span data-lang="en" style="display:none;">Satellite View</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span data-lang="ar">خدماتنا للزوار</span>
+                <span data-lang="en" style="display:none;">Our Services for Visitors</span>
+            </h2>
+            <p class="section-subtitle">
+                <span data-lang="ar">نقدم مجموعة متنوعة من الخدمات لتجربة سياحية لا تُنسى</span>
+                <span data-lang="en" style="display:none;">We offer a variety of services for an unforgettable tourism experience</span>
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-map-signs"></i>
+                    </div>
+                    <h3>
+                        <span data-lang="ar">مرشدون سياحيون</span>
+                        <span data-lang="en" style="display:none;">Tour Guides</span>
+                    </h3>
+                    <p>
+                        <span data-lang="ar">مرشدون محليون متخصصون لشرح التاريخ والثقافة</span>
+                        <span data-lang="en" style="display:none;">Specialized local guides to explain history and culture</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>
+                        <span data-lang="ar">تأجير سيارات</span>
+                        <span data-lang="en" style="display:none;">Car Rental</span>
+                    </h3>
+                    <p>
+                        <span data-lang="ar">سيارات متنوعة مع سائقين محليين أو بدون</span>
+                        <span data-lang="en" style="display:none;">Various cars with or without local drivers</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>
+                        <span data-lang="ar">مطاعم محلية</span>
+                        <span data-lang="en" style="display:none;">Local Restaurants</span>
+                    </h3>
+                    <p>
+                        <span data-lang="ar">توصيات لمطاعم تقدم أشهى الأطباق المحلية</span>
+                        <span data-lang="en" style="display:none;">Recommendations for restaurants serving delicious local dishes</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>
+                        <span data-lang="ar">إقامة فندقية</span>
+                        <span data-lang="en" style="display:none;">Hotel Accommodation</span>
+                    </h3>
+                    <p>
+                        <span data-lang="ar">حجوزات في أفضل الفنادق والنزل السياحية</span>
+                        <span data-lang="en" style="display:none;">Bookings in the best hotels and tourist lodges</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن خيبر -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span data-lang="ar">عن مدينة خيبر</span>
+                <span data-lang="en" style="display:none;">About Khaibar City</span>
+            </h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        <span data-lang="ar">
+                            خيبر هي مدينة تاريخية تقع في منطقة المدينة المنورة في المملكة العربية السعودية. تشتهر بواحاتها الخضراء وقلاعها التاريخية وآثارها التي تعود إلى العصور الإسلامية الأولى. كانت خيبر موطنًا للعديد من الحضارات عبر التاريخ وهي اليوم وجهة سياحية مهمة تجمع بين التاريخ والطبيعة الخلابة.
+                        </span>
+                        <span data-lang="en" style="display:none;">
+                            Khaibar is a historical city located in the Medina region of Saudi Arabia. It is famous for its green oases, historical forts, and relics dating back to the early Islamic eras. Khaibar has been home to many civilizations throughout history and is today an important tourist destination that combines history and scenic nature.
+                        </span>
+                    </p>
+                    
+                    <h3>
+                        <span data-lang="ar">أبرز المعلومات</span>
+                        <span data-lang="en" style="display:none;">Key Information</span>
+                    </h3>
+                    
+                    <ul class="about-facts">
+                        <li>
+                            <span data-lang="ar"><strong>الموقع:</strong> منطقة المدينة المنورة، شمال غرب المملكة العربية السعودية</span>
+                            <span data-lang="en" style="display:none;"><strong>Location:</strong> Medina Region, northwest of Saudi Arabia</span>
+                        </li>
+                        
+                        <li>
+                            <span data-lang="ar"><strong>المساحة:</strong> حوالي 20,000 كم²</span>
+                            <span data-lang="en" style="display:none;"><strong>Area:</strong> Approximately 20,000 km²</span>
+                        </li>
+                        
+                        <li>
+                            <span data-lang="ar"><strong>المناخ:</strong> صحراوي معتدل، حار صيفاً وبارد شتاءً</span>
+                            <span data-lang="en" style="display:none;"><strong>Climate:</strong> Moderate desert climate, hot in summer and cold in winter</span>
+                        </li>
+                        
+                        <li>
+                            <span data-lang="ar"><strong>أبرز المعالم:</strong> قلاع خيبر التاريخية، جبل الرجلة، عين علي، سد البنت</span>
+                            <span data-lang="en" style="display:none;"><strong>Key Landmarks:</strong> Historical Khaibar forts, Al-Rajlah Mountain, Ain Ali, Al-Bint Dam</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="about-image">
+                    <img src="images/10.jpg" alt="Khaibar City">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#home" class="logo">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span class="logo-text">
+                            <span data-lang="ar">خيبر<span class="highlight">السياحية</span></span>
+                            <span data-lang="en" style="display:none;">Khaibar<span class="highlight">Tourism</span></span>
+                        </span>
+                    </a>
+                    <p class="footer-description">
+                        <span data-lang="ar">دليل سياحي متكامل لاستكشاف جمال خيبر التاريخي والطبيعي</span>
+                        <span data-lang="en" style="display:none;">Comprehensive tourist guide to explore the historical and natural beauty of Khaibar</span>
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>
+                        <span data-lang="ar">روابط سريعة</span>
+                        <span data-lang="en" style="display:none;">Quick Links</span>
+                    </h4>
+                    <a href="#destinations">
+                        <span data-lang="ar">الأماكن السياحية</span>
+                        <span data-lang="en" style="display:none;">Destinations</span>
+                    </a>
+                    <a href="#map">
+                        <span data-lang="ar">الخريطة التفاعلية</span>
+                        <span data-lang="en" style="display:none;">Interactive Map</span>
+                    </a>
+                    <a href="#services">
+                        <span data-lang="ar">خدماتنا</span>
+                        <span data-lang="en" style="display:none;">Our Services</span>
+                    </a>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>
+                        <span data-lang="ar">اتصل بنا</span>
+                        <span data-lang="en" style="display:none;">Contact Us</span>
+                    </h4>
+                    <p><i class="fas fa-phone"></i> +966 12 345 6789</p>
+                    <p><i class="fas fa-envelope"></i> hoton@khaibartourism.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 
+                        <span data-lang="ar">خيبر، منطقة المدينة المنورة، السعودية</span>
+                        <span data-lang="en" style="display:none;">Khaibar, Medina Region, Saudi Arabia</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>
+                    <span data-lang="ar">© 2026 دليل خيبر السياحي. جميع الحقوق محفوظة.</span>
+                    <span data-lang="en" style="display:none;">© 2023 Khaibar Tourist Guide. All rights reserved.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/language.js"></script>
+    
+    <script>
+        // تهيئة سريعة عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            console.log('تم تحميل موقع خيبر السياحي بنجاح!');
+            
+            // إخفاء زر جوجل ماب العائم
+            var floatingBtn = document.getElementById('floatingGoogleMaps');
+            if (floatingBtn) {
+                floatingBtn.style.display = 'none';
+            }
+            
+            // تحديث النصوص بناءً على اللغة الحالية
+            setTimeout(function() {
+                if (typeof updateLanguageTexts === 'function') {
+                    updateLanguageTexts();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

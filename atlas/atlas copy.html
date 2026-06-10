@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>أطلس خيبر | الموسوعة التراثية الشاملة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2b1b0e 0%, #3d2a15 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* رأس الصفحة */
+        .header {
+            background: linear-gradient(45deg, #5c3e1f, #8b5a2b);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border: 1px solid #c0a062;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin: 0;
+            background: linear-gradient(45deg, #ffd966, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #e6b17e;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* أزرار التحكم */
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-lang {
+            background: linear-gradient(45deg, #e6b17e, #d49b6a);
+            color: #2c1e0e;
+        }
+
+        .btn-lang:hover {
+            background: linear-gradient(45deg, #f5c6a0, #e6b17e);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        .btn-home {
+            background: linear-gradient(45deg, #4a6fa5, #3a5a8c);
+            color: white;
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(45deg, #5b8cbf, #4a6fa5);
+            transform: scale(1.05);
+        }
+
+        /* أزرار التصنيف */
+        .filter-section {
+            margin-bottom: 25px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(44, 30, 14, 0.85);
+            color: #e6b17e;
+            border: 1px solid #b68b54;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(45deg, #8b5a2b, #5c3e1f);
+            color: #ffd966;
+            border-color: #ffd966;
+            box-shadow: 0 0 10px rgba(255, 217, 102, 0.3);
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(45deg, #a06e3a, #6e4a23);
+            transform: translateY(-2px);
+        }
+
+        /* عداد المواقع */
+        .stats-bar {
+            background: rgba(44, 30, 14, 0.8);
+            padding: 15px 25px;
+            border-radius: 60px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid #b68b54;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffd966;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #e6b17e;
+            font-size: 1rem;
+        }
+
+        /* شبكة البطاقات */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        /* بطاقة المعلم */
+        .card {
+            background: #faf3e0;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            border: 1px solid #d4a373;
+            position: relative;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border-color: #ffb347;
+        }
+
+        /* حاوية الصورة */
+        .card-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #2b1b0e, #5c3e1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 4px solid #d4a373;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            will-change: transform;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+            position: relative;
+            flex-grow: 1;
+        }
+
+        /* شارة التصنيف */
+        .category-badge {
+            position: absolute;
+            top: -15px;
+            right: 25px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid #ffb347;
+            z-index: 2;
+        }
+
+        [dir="ltr"] .category-badge {
+            right: auto;
+            left: 25px;
+        }
+
+        .badge-islamic {
+            background: linear-gradient(45deg, #1b5e20, #2e7d32);
+            color: white;
+        }
+
+        .badge-ancient {
+            background: linear-gradient(45deg, #b85e1a, #8b4513);
+            color: white;
+        }
+
+        .badge-natural {
+            background: linear-gradient(45deg, #1565c0, #0d47a1);
+            color: white;
+        }
+
+        .badge-heritage {
+            background: linear-gradient(45deg, #6a1b9a, #4a148c);
+            color: white;
+        }
+
+        .card-title {
+            color: #5c3e1f;
+            font-size: 1.8rem;
+            margin: 15px 0 15px 0;
+            border-right: 6px solid #d4a373;
+            padding-right: 20px;
+            line-height: 1.3;
+        }
+
+        [dir="ltr"] .card-title {
+            border-right: none;
+            border-left: 6px solid #d4a373;
+            padding-right: 0;
+            padding-left: 20px;
+        }
+
+        .card-period {
+            background: linear-gradient(45deg, #e6d5b8, #d4b68a);
+            color: #3d2a15;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 1px solid #b68b54;
+        }
+
+        .card-description {
+            color: #2c1810;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .card-metadata {
+            font-size: 0.9rem;
+            color: #7e5a3a;
+            border-top: 1px dashed #d4a373;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        /* تذييل الصفحة */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 25px;
+            color: #e6b17e;
+            font-size: 1rem;
+            border-top: 2px solid #8b5a2b;
+            background: rgba(44, 30, 14, 0.6);
+            border-radius: 60px 60px 0 0;
+        }
+
+        /* تحسينات الجوال */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 15px;
+                border-radius: 30px;
+            }
+            
+            .card-image-container {
+                height: 220px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .filter-btn {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* تحسينات للحواسيب الكبيرة */
+        @media (min-width: 1400px) {
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1 id="page-title">أطلس خيبر</h1>
+            <div class="subtitle" id="page-subtitle">38 موقعاً تراثياً من عصور ما قبل التاريخ حتى العصر الإسلامي</div>
+        </div>
+        <div class="controls">
+            <button class="btn btn-lang" onclick="toggleLanguage()" id="lang-toggle">English</button>
+            <a href="../index.html" class="btn btn-home" id="home-btn">الصفحة الرئيسية</a>
+        </div>
+        <button class="btn btn-info" onclick="window.location.href='thesis-info.html'">📄 معلومات الرسالة</button>
+
+    </div>
+
+    <!-- أزرار التصنيف -->
+    <div class="filter-section">
+        <div class="filter-buttons" id="filter-buttons"></div>
+    </div>
+
+    <!-- إحصائيات سريعة -->
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <!-- حاوية البطاقات -->
+    <div class="cards-grid" id="cards-container"></div>
+
+    <!-- تذييل الصفحة -->
+    <div class="footer" id="footer-text">
+        جميع الحقوق محفوظة © 2026 - جامعة الملك سعود- رسالة ماجستير | خيبر: 300,000 عام من التاريخ
+    </div>
+
+    <script>
+        // ============================================================
+        // قاعدة البيانات الشاملة - جميع مواقع خيبر (38 موقعاً)
+        // التصنيفات: islamic (قلاع إسلامية), ancient (مواقع أثرية قديمة)
+        //            natural (معالم طبيعية), heritage (تراث وثقافة)
+        // ============================================================
+
+        const landmarks = [
+            // ==================== القلاع والحصون الإسلامية (12 موقعاً) ====================
+            {
+                id: 1,
+                nameAr: "قلعة الصعب",
+                nameEn: "Al-Saab Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "كانت مخزناً للطعام وخزائن أموال سكان خيبر من اليهود. تقع على قمة تل بازلتي وتعتبر من أهم الحصون الدفاعية في شمال الواحة.",
+                descriptionEn: "It was a food storage and treasury for the Jewish inhabitants of Khaybar. Located on a basalt hill, it's one of the most important defensive forts in the north of the oasis.",
+                location: "شمال الواحة",
+                category: "islamic",
+                image: "atlasimges/a1.jpg"
+            },
+            {
+                id: 2,
+                nameAr: "قلعة ناعم",
+                nameEn: "Na'im Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "من أولى الحصون التي سقطت بيد جيش المسلمين. كانت تتمتع بموقع استراتيجي يطل على مزارع النخيل في منطقة النطاة.",
+                descriptionEn: "One of the first forts to fall to the Muslim army. It had a strategic position overlooking date palm farms in the Al-Natah area.",
+                location: "منطقة النطاة",
+                category: "islamic",
+                image: "atlasimges/a2.jpg"
+            },
+            {
+                id: 3,
+                nameAr: "قلعة القموص",
+                nameEn: "Al-Qamus Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "أقوى وأكثر الحصون تحصيناً. كان يدافع عنها الفارس مرحب. فتحت على يد الإمام علي بن أبي طالب. تتميز بجدرانها السميكة وهندستها الدفاعية الفريدة.",
+                descriptionEn: "The strongest and most fortified fort. Defended by the knight Marhab. Conquered by Imam Ali ibn Abi Talib. Characterized by thick walls and unique defensive architecture.",
+                location: "هضبة بازلتية",
+                category: "islamic",
+                image: "atlasimges/a3.jpg"
+            },
+            {
+                id: 4,
+                nameAr: "قلعة الوطيح",
+                nameEn: "Al-Wateeh Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "من آخر معاقل اليهود التي سقطت. لجأ إليها المدافعون بعد انهيار الحصون الأمامية. شهدت نهاية معركة خيبر.",
+                descriptionEn: "One of the last Jewish strongholds to fall. Defenders took refuge here after the front lines collapsed. Witnessed the end of the Battle of Khaybar.",
+                location: "الجهة الغربية",
+                category: "islamic",
+                image: "atlasimges/a4.jpg"
+            },
+            {
+                id: 5,
+                nameAr: "قلعة السلالم",
+                nameEn: "Al-Salalim Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "تتميز بهندستها المعمارية الفريدة حيث بنيت على مدرجات صخرية في حرة السلالم. كانت من آخر الحصون التي تمت محاصرتها.",
+                descriptionEn: "Characterized by unique architecture built on rocky terraces in Harrat Al-Salalim. Among the last forts to be besieged.",
+                location: "حرّة سلاليم",
+                category: "islamic",
+                image: "atlasimges/a5.jpg"
+            },
+            {
+                id: 6,
+                nameAr: "قلعة الشق",
+                nameEn: "Al-Shaqq Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "حصن رئيسي كان يحمي الجهة الشمالية من الواحة. يقع في منطقة الشق غربي خيبر، ويتميز بموقعه الدفاعي الاستراتيجي.",
+                descriptionEn: "A main fort that protected the northern side of the oasis. Located in the Al-Shaqq area west of Khaybar, characterized by its strategic defensive position.",
+                location: "منطقة الشق",
+                category: "islamic",
+                image: "atlasimges/a6.jpg"
+            },
+            {
+                id: 7,
+                nameAr: "قلعة أبي",
+                nameEn: "Ubai Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "من القلاع المنتشرة في خيبر، كانت مركزاً للحراسة والمراقبة في وادي خيبر. تحيط بها مزارع النخيل من كل اتجاه.",
+                descriptionEn: "One of the scattered forts in Khaybar, served as a guard and observation post in Khaybar Valley. Surrounded by palm farms from all directions.",
+                location: "وادي خيبر",
+                category: "islamic",
+                image: "atlasimges/a7.jpg"
+            },
+            {
+                id: 8,
+                nameAr: "قلعة النطاة",
+                nameEn: "Al-Natat Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "حصن إسلامي مهم في منطقة النطاة. ورد في العديد من المصادر التاريخية المتعلقة بغزوة خيبر، ويعتبر من المعاقل الدفاعية الرئيسية.",
+                descriptionEn: "An important Islamic fort in the Al-Natah area. Mentioned in many historical sources related to the Battle of Khaybar, considered one of the main defensive strongholds.",
+                location: "منطقة النطاة",
+                category: "islamic",
+                image: "atlasimges/a8.jpg"
+            },
+            {
+                id: 9,
+                nameAr: "قلعة كتيبة",
+                nameEn: "Kutaybah Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "تم الاستشهاد بها ضمن الحصون التي تم الاستيلاء عليها خلال فتح خيبر. كانت موقعاً عسكرياً مهماً في الجهة الشرقية من الواحة.",
+                descriptionEn: "Cited among the forts that were captured during the conquest of Khaybar. It was an important military site on the eastern side of the oasis.",
+                location: "الجهة الشرقية",
+                category: "islamic",
+                image: "atlasimges/a9.jpg"
+            },
+            {
+                id: 10,
+                nameAr: "قلعة الزبير (قُلَّة)",
+                nameEn: "Al-Zubayr Fort (Qullah)",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "حصن منيع في رأس قلة لا تقدر عليه الخيل والرجال لصعوبته وامتناعه. تحول إليه اليهود بعد فتح حصن ناعم والصعب بن معاذ. حاصره الرسول ﷺ وقطع عنهم الماء ففتحه.",
+                descriptionEn: "An impregnable fort on a mountain peak, inaccessible to cavalry and men due to its difficulty. Jews moved here after Na'im and Al-Saab forts fell. The Prophet Muhammad ﷺ besieged it and cut off their water supply until it was conquered.",
+                location: "منطقة النطاة",
+                category: "islamic",
+                image: "atlasimges/a10.jpg"
+            },
+            {
+                id: 11,
+                nameAr: "حصن النزار",
+                nameEn: "Al-Nizar Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "من أكبر القلاع مساحة وأمنعها، يقع في أدنى منطقة الشق (الروان حالياً). كان آخر حصون النطاة والشق سقوطاً، استخدم فيه المسلمون المنجنيق لفتحه. حالياً عبارة عن قرية متكاملة مهجورة.",
+                descriptionEn: "One of the largest and most impregnable forts, located in lower Al-Shaqq area (now Al-Rawan). It was the last fort in Al-Natah and Al-Shaqq to fall; Muslims used a mangonel to conquer it. Now a completely abandoned village.",
+                location: "منطقة الشق (الروان)",
+                category: "islamic",
+                image: "atlasimges/a11.jpg"
+            },
+            {
+                id: 12,
+                nameAr: "قلعة بزى روان",
+                nameEn: "Baza Rawan Fort",
+                periodAr: "القرن السابع الميلادي",
+                periodEn: "7th Century CE",
+                descriptionAr: "من القلاع التاريخية في منطقة خيبر، تقع في منطقة الروان بالقرب من حصن النزار. تتميز بأسوارها الحجرية المتينة.",
+                descriptionEn: "One of the historical forts in the Khaybar region, located in the Al-Rawan area near Al-Nizar Fort. Characterized by its strong stone walls.",
+                location: "منطقة الروان",
+                category: "islamic",
+                image: "atlasimges/a12.jpg"
+            },
+            
+            // ==================== المواقع الأثرية القديمة (11 موقعاً) ====================
+            {
+                id: 13,
+                nameAr: "مدينة النطاة",
+                nameEn: "Al-Natah City",
+                periodAr: "العصر البرونزي (2400-1500 ق.م)",
+                periodEn: "Bronze Age (2400-1500 BCE)",
+                descriptionAr: "مدينة مسورة من العصر البرونزي، مساحتها 2.6 هكتار، تضم مناطق سكنية وإدارية وجبانة. كانت تضم حوالي 500 نسمة. تعتبر أقدم تخطيط حضري في خيبر.",
+                descriptionEn: "A walled city from the Bronze Age, area of 2.6 hectares, includes residential and administrative areas and a cemetery. Had about 500 residents. Considered the oldest urban planning in Khaybar.",
+                location: "واحة خيبر",
+                category: "ancient",
+                image: "atlasimges/a13.jpg"
+            },
+            {
+                id: 14,
+                nameAr: "السور القديم",
+                nameEn: "Ancient Rampart",
+                periodAr: "العصر البرونزي (2250-1950 ق.م)",
+                periodEn: "Bronze Age (2250-1950 BCE)",
+                descriptionAr: "سور دفاعي ضخم يحيط بواحة خيبر. طوله الأصلي 14.5 كيلومتر، سمكه 1.7-2.4 متر، ارتفاعه 5 أمتار. كان يضم 180 برجاً دفاعياً. تم اكتشافه عام 2023.",
+                descriptionEn: "A massive defensive wall surrounding the Khaybar oasis. Original length 14.5 km, thickness 1.7-2.4 m, height 5 m. Included 180 defensive towers. Discovered in 2023.",
+                location: "حول الواحة",
+                category: "ancient",
+                image: "atlasimges/a14.jpg"
+            },
+            {
+                id: 15,
+                nameAr: "المستطيلات الحجرية (المصاطب)",
+                nameEn: "Mustatils (Stone Rectangles)",
+                periodAr: "العصر الحجري الحديث (6000-3000 ق.م)",
+                periodEn: "Neolithic (6000-3000 BCE)",
+                descriptionAr: "هياكل حجرية ضخمة على شكل مستطيل. أطولها يتجاوز 500 متر. يعتقد أنها كانت مواقع للطقوس الدينية وعبادة الماشية. تنتشر بكثافة في حرّة خيبر.",
+                descriptionEn: "Massive rectangular stone structures. The longest exceeds 500 meters. Believed to be ritual sites for cattle cults. Densely distributed in Harrat Khaybar.",
+                location: "حرّة خيبر",
+                category: "ancient",
+                image: "atlasimges/a15.jpg"
+            },
+            {
+                id: 16,
+                nameAr: "مصائد الحيوانات (الطيور الحجرية)",
+                nameEn: "Desert Kites",
+                periodAr: "العصر الحجري الحديث (7000-9000 ق.م)",
+                periodEn: "Neolithic (7000-9000 BCE)",
+                descriptionAr: "مصائد حجرية ضخمة لصيد الحيوانات البرية. تم اكتشاف 917 مصيدة في حرّة خيبر عام 2014. تتنوع أشكالها بين Y والنجمية والشائكة (الحصرية في خيبر).",
+                descriptionEn: "Massive stone traps for hunting wild animals. 917 kites were discovered in Harrat Khaybar in 2014. Shapes vary between Y-shaped, star-shaped, and barbed (exclusive to Khaybar).",
+                location: "حرّة خيبر",
+                category: "ancient",
+                image: "atlasimges/a16.jpg"
+            },
+            {
+                id: 17,
+                nameAr: "مغارة أم جرسان",
+                nameEn: "Umm Jirsan Cave",
+                periodAr: "العصر الحجري الحديث - العصر البرونزي",
+                periodEn: "Neolithic - Bronze Age",
+                descriptionAr: "أطول نظام كهفي في السعودية بطول 1500 متر. تحتوي على رسومات صخرية ونقوش أثرية وعظام حيوانية. كانت مأهولة منذ آلاف السنين ومأوى للضباع المخططة.",
+                descriptionEn: "The longest cave system in Saudi Arabia, 1500 meters long. Contains rock art, archaeological inscriptions, and animal bones. Inhabited for thousands of years and a den for striped hyenas.",
+                location: "حرّة خيبر",
+                category: "ancient",
+                image: "atlasimges/a17.jpg"
+            },
+            {
+                id: 18,
+                nameAr: "المدافن المعلقة (أجران الدفن)",
+                nameEn: "Pendant Tombs",
+                periodAr: "الألفية الثالثة ق.م",
+                periodEn: "3rd Millennium BCE",
+                descriptionAr: "مدافن حجرية على شكل قلادة. تنتشر بكثافة في حرّة خيبر وتحيط بممرات جنائزية طويلة. تعكس درجة عالية من التنظيم الاجتماعي والاقتصادي.",
+                descriptionEn: "Pendant-shaped stone tombs. Densely distributed in Harrat Khaybar, surrounding long funerary avenues. Reflect a high degree of social and economic organization.",
+                location: "حرّة خيبر",
+                category: "ancient",
+                image: "atlasimges/a18.jpg"
+            },
+            {
+                id: 19,
+                nameAr: "الهياكل الدائرية الحجرية",
+                nameEn: "Circular Stone Structures",
+                periodAr: "العصر الحجري الحديث",
+                periodEn: "Neolithic",
+                descriptionAr: "هياكل حجرية دائرية بأقطار تتراوح بين 20-50 متر. يعتقد أنها كانت مساكن أو مدافن جماعية. تنتشر في الحرات والوديان.",
+                descriptionEn: "Circular stone structures with diameters ranging from 20-50 meters. Believed to be dwellings or collective burials. Distributed in lava fields and valleys.",
+                location: "منطقة وادي خيبر",
+                category: "ancient",
+                image: "atlasimges/a19.jpg"
+            },
+            {
+                id: 20,
+                nameAr: "سد القصيباء (سد البنت / الصهباء)",
+                nameEn: "Al-Qusayba Dam (Al-Bint / Al-Sahba)",
+                periodAr: "قبل 6000 عام - العصر الإسلامي المبكر",
+                periodEn: "6000 years ago - Early Islamic Era",
+                descriptionAr: "من أعظم المنشآت الأثرية في السعودية. يعود لما قبل 6000 عام، ويُعتقد أنه السد الذي بنى عنده النبي ﷺ بأم المؤمنين صفية. ورد في صحيح البخاري باسم 'سد الصهباء' والصحيح أنه القصيباء.",
+                descriptionEn: "One of the greatest archaeological structures in Saudi Arabia. Dates back 6000 years, believed to be the dam where the Prophet ﷺ consummated his marriage to Safiyya. Mentioned in Sahih al-Bukhari as 'Sad al-Sahba' but correctly named Al-Qusayba.",
+                location: "وادي القصيباء",
+                category: "ancient",
+                image: "atlasimges/a20.jpg"
+            },
+            {
+                id: 21,
+                nameAr: "سد الحصيد",
+                nameEn: "Al-Haseed Dam",
+                periodAr: "العصر الإسلامي المبكر",
+                periodEn: "Early Islamic Era",
+                descriptionAr: "من أشهر السدود الأثرية في منطقة المدينة المنورة. بناه الخلفاء والأمراء في العصر الإسلامي المبكر لجمع مياه الأمطار وتخزينها لري المزروعات.",
+                descriptionEn: "One of the most famous archaeological dams in the Madinah region. Built by Caliphs and princes in the early Islamic period to collect and store rainwater for irrigation.",
+                location: "محافظة خيبر",
+                category: "ancient",
+                image: "atlasimges/a21.jpg"
+            },
+            {
+                id: 22,
+                nameAr: "سد السدير",
+                nameEn: "Al-Sudair Dam",
+                periodAr: "العصر الإسلامي المبكر",
+                periodEn: "Early Islamic Era",
+                descriptionAr: "سد أثري قديم من العصر الإسلامي المبكر، كان جزءاً من نظام الري المتطور في واحة خيبر. يعكس براعة الهندسة المائية القديمة.",
+                descriptionEn: "An ancient dam from the early Islamic period, part of the advanced irrigation system in the Khaybar oasis. Reflects the brilliance of ancient hydraulic engineering.",
+                location: "واحة خيبر",
+                category: "ancient",
+                image: "atlasimges/a22.jpg"
+            },
+            {
+                id: 23,
+                nameAr: "نقوش ثمودية ولحيانية ونبطية",
+                nameEn: "Thamudic, Lihyanite & Nabataean Inscriptions",
+                periodAr: "الألف الأول ق.م - القرن الرابع الميلادي",
+                periodEn: "1st Millennium BCE - 4th Century CE",
+                descriptionAr: "تنتشر في جبال وحرار خيبر آلاف النقوش القديمة. النقوش الثمودية من الأوسع انتشاراً (حتى القرن الرابع الميلادي)، والنقوش اللحيانية تتركز في جبل عكمة، إضافة لنقوش نبطية من الفترة المتأخرة.",
+                descriptionEn: "Thousands of ancient inscriptions spread across the mountains and lava fields of Khaybar. Thamudic inscriptions are the most widespread (until the 4th century CE), Lihyanite inscriptions are concentrated in Jabal Akma, in addition to Nabataean inscriptions from the late period.",
+                location: "جبال وحرار خيبر",
+                category: "ancient",
+                image: "atlasimges/a23.jpg"
+            },
+            
+            // ==================== المعالم الطبيعية (8 مواقع) ====================
+            {
+                id: 24,
+                nameAr: "الجبل الأبيض (الرأس الأبيض)",
+                nameEn: "White Mountain (Al-Ra's Al-Abyad)",
+                periodAr: "تضاريس بركانية",
+                periodEn: "Volcanic Formation",
+                descriptionAr: "ثاني أعلى قمة بركانية في المملكة العربية السعودية بارتفاع 2093 متراً. يتميز بلونه الأبيض المائل إلى الثلجي، وهو لون نادر بين الجبال البركانية التي غالباً ما تكون داكنة.",
+                descriptionEn: "The second highest volcanic peak in Saudi Arabia at 2093 meters. Characterized by its snowy white color, rare among volcanic mountains which are usually dark.",
+                location: "حرّة خيبر",
+                category: "natural",
+                image: "atlasimges/b1.jpg"
+            },
+            {
+                id: 25,
+                nameAr: "فوهة جبل البيضاء",
+                nameEn: "Jabal Al-Bayda Crater",
+                periodAr: "تضاريس بركانية",
+                periodEn: "Volcanic Formation",
+                descriptionAr: "فوهة بركانية ضخمة يصل قطرها إلى 1400 متر، تحيط بها مواد بركانية متنوعة كالقشور والرماد والصخور الخفافية. من أبرز المعالم الجيولوجية في حرة خيبر.",
+                descriptionEn: "A massive volcanic crater with a diameter of 1400 meters, surrounded by various volcanic materials such as crusts, ash, and pumice stones. One of the most prominent geological features in Harrat Khaybar.",
+                location: "حرّة خيبر",
+                category: "natural",
+                image: "atlasimges/b2.jpg"
+            },
+            {
+                id: 26,
+                nameAr: "فوهة جبل القدر",
+                nameEn: "Jabal Al-Qadr Crater",
+                periodAr: "تضاريس بركانية",
+                periodEn: "Volcanic Formation",
+                descriptionAr: "فوهة بركانية تعكس حجم النشاط البركاني القديم في منطقة خيبر. تقع في حرة خيبر وتتميز بتضاريسها الفريدة.",
+                descriptionEn: "A volcanic crater reflecting the scale of ancient volcanic activity in the Khaybar region. Located in Harrat Khaybar, characterized by its unique terrain.",
+                location: "حرّة خيبر",
+                category: "natural",
+                image: "atlasimges/b3.jpg"
+            },
+            {
+                id: 27,
+                nameAr: "كهف أم حشيوه (ماكر الشياهين)",
+                nameEn: "Umm Hashewah Cave (Falcon's Den)",
+                periodAr: "تضاريس بركانية",
+                periodEn: "Volcanic Formation",
+                descriptionAr: "يقدر طوله بضعفي كهف أم جرسان، مما يجعله مرشحاً قوياً ليكون من أطول الكهوف الطبيعية على مستوى العالم. يحتاج إلى دراسات استكشافية متقدمة.",
+                descriptionEn: "Estimated twice the length of Umm Jirsan Cave, making it a strong candidate for one of the longest natural caves in the world. Requires advanced exploratory studies.",
+                location: "حرّة خيبر",
+                category: "natural",
+                image: "atlasimges/b4.jpg"
+            },
+            {
+                id: 28,
+                nameAr: "وادي خيبر",
+                nameEn: "Khaybar Valley",
+                periodAr: "معلم طبيعي",
+                periodEn: "Natural Landmark",
+                descriptionAr: "أكبر الأودية في منطقة المدينة المنورة، وتمثل كمية المياه الجارية به حوالي 18% من إجمالي كمية المياه التي تجري في أودية المنطقة. يمتد لمسافة 60 كيلومتراً.",
+                descriptionEn: "The largest valley in the Madinah region, with flowing water representing about 18% of the total water in the region's valleys. Extends for 60 kilometers.",
+                location: "شمال المدينة",
+                category: "natural",
+                image: "atlasimges/b5.jpg"
+            },
+            {
+                id: 29,
+                nameAr: "عين اللجيجة",
+                nameEn: "Al-Lujjah Spring",
+                periodAr: "ينبوع طبيعي",
+                periodEn: "Natural Spring",
+                descriptionAr: "تتميز بمياهها الباردة على مدار العام، وتجري بقوة دائمة لا تنقطع. تعتبر من أشهر وأهم عيون خيبر منذ القدم.",
+                descriptionEn: "Characterized by its cold water throughout the year, flowing continuously without stopping. Considered one of the most famous and important springs in Khaybar since ancient times.",
+                location: "وادي خيبر",
+                category: "natural",
+                image: "atlasimges/b6.jpg"
+            },
+            {
+                id: 30,
+                nameAr: "عين البركة",
+                nameEn: "Al-Barakah Spring",
+                periodAr: "ينبوع طبيعي",
+                periodEn: "Natural Spring",
+                descriptionAr: "يأتي اسمها من بركتها وغزارة مائها، حيث كانت وما زالت تروي مساحات واسعة من النخيل في واحة خيبر. مياهها عذبة وصالحة للشرب.",
+                descriptionEn: "Named for its abundance and blessing of water, as it has watered vast areas of palm trees in the Khaybar oasis. Its water is fresh and drinkable.",
+                location: "واحة خيبر",
+                category: "natural",
+                image: "atlasimges/b7.jpg"
+            },
+            {
+                id: 31,
+                nameAr: "عيون الجمّة",
+                nameEn: "Al-Jummah Springs",
+                periodAr: "ينبوع طبيعي",
+                periodEn: "Natural Springs",
+                descriptionAr: "المقصد السياحي الأبرز في خيبر حالياً. تتجمع سيول هذه العين لتكون بركاً مائية صغيرة تحيط بها أشجار النخيل الباسقة. تم تطوير المنطقة للتنزه والسباحة.",
+                descriptionEn: "Khaybar's most prominent tourist destination. The waters of this spring gather to form small pools surrounded by towering palm trees. The area has been developed for picnics and swimming.",
+                location: "وادي خيبر",
+                category: "natural",
+                image: "atlasimges/b8.jpg"
+            },
+            
+            // ==================== التراث والثقافة (7 مواقع) ====================
+            {
+                id: 32,
+                nameAr: "بلدة خيبر القديمة",
+                nameEn: "Old Khaybar Town",
+                periodAr: "تراث معماري",
+                periodEn: "Architectural Heritage",
+                descriptionAr: "متاهة أثرية من البيوت الطينية والحجرية المتلاصقة، بنيت بطريقة تخلق أزقة ضيقة وممرات مقوسة. كانت مأهولة بالسكان حتى عقد الثمانينيات من القرن الماضي.",
+                descriptionEn: "An archaeological maze of interconnected mud and stone houses, built in a way that creates narrow alleys and arched passages. Was inhabited until the 1980s.",
+                location: "وسط خيبر",
+                category: "heritage",
+                image: "atlasimges/c1.jpg"
+            },
+            {
+                id: 33,
+                nameAr: "سوق نطاه",
+                nameEn: "Natah Market",
+                periodAr: "الجاهلية وصدر الإسلام",
+                periodEn: "Pre-Islamic & Early Islamic Era",
+                descriptionAr: "أحد أهم 12 سوقاً عربياً معروفاً في الجاهلية وصدر الإسلام. كان سوقاً موسمياً متخصصاً في بيع الأسلحة والسيوف والدروع، إضافة إلى التمور والعسل الطبيعي.",
+                descriptionEn: "One of the 12 most famous Arab markets known in the pre-Islamic era and early Islam. A seasonal market specialized in selling weapons, swords, and armor, in addition to dates and natural honey.",
+                location: "منطقة النطاة",
+                category: "heritage",
+                image: "atlasimges/c2.jpg"
+            },
+            {
+                id: 34,
+                nameAr: "متحف خيبر",
+                nameEn: "Khaybar Museum",
+                periodAr: "متحف أثري",
+                periodEn: "Archaeological Museum",
+                descriptionAr: "يضم مجموعة فريدة من القطع الأثرية التي عُثر عليها في المنطقة، منها أسلحة قديمة (سيوف وخناجر ودروع)، وأدوات زراعية، وأوانٍ فخارية، وقطع نقدية من العهدين الأموي والعباسي.",
+                descriptionEn: "Houses a unique collection of archaeological artifacts found in the region, including ancient weapons (swords, daggers, armor), agricultural tools, pottery, and coins from the Umayyad and Abbasid eras.",
+                location: "مدينة خيبر",
+                category: "heritage",
+                image: "atlasimges/c3.jpg"
+            },
+            {
+                id: 35,
+                nameAr: "مسجد الصهباء",
+                nameEn: "Al-Sahba Mosque",
+                periodAr: "العصر النبوي",
+                periodEn: "Prophetic Era",
+                descriptionAr: "صلى فيه النبي محمد ﷺ أثناء غزوة خيبر. يتميز بمحرابه القديم وجدرانه المبنية بالحجر الأسود البازلتي. يعتبر من أقدم المساجد في المنطقة.",
+                descriptionEn: "The Prophet Muhammad ﷺ prayed here during the Battle of Khaybar. Features an ancient mihrab and walls built of black basalt stone. Considered one of the oldest mosques in the region.",
+                location: "خيبر",
+                category: "heritage",
+                image: "atlasimges/c4.jpg"
+            },
+            {
+                id: 36,
+                nameAr: "مسجد علي بن أبي طالب",
+                nameEn: "Ali ibn Abi Talib Mosque",
+                periodAr: "العصر النبوي",
+                periodEn: "Prophetic Era",
+                descriptionAr: "يقع بالقرب من حصن القموص، وله مكانة خاصة لدى الزوار المسلمين. يرتبط بسيرة الإمام علي بن أبي طالب وفتحه لحصن القموص.",
+                descriptionEn: "Located near Al-Qamus Fort, holds special status among Muslim visitors. Associated with the biography of Imam Ali ibn Abi Talib and his conquest of Al-Qamus Fort.",
+                location: "خيبر",
+                category: "heritage",
+                image: "atlasimges/c5.jpg"
+            },
+            {
+                id: 37,
+                nameAr: "مقابر شهداء خيبر",
+                nameEn: "Martyrs' Cemetery of Khaybar",
+                periodAr: "العصر النبوي",
+                periodEn: "Prophetic Era",
+                descriptionAr: "تضم رفات عدد من الصحابة رضوان الله عليهم الذين استشهدوا أثناء فتح خيبر. موقع إسلامي تاريخي بالغ الأهمية، يقصده الزوار للدعاء والتبرك.",
+                descriptionEn: "Contains the remains of several companions (may Allah be pleased with them) who were martyred during the conquest of Khaybar. A historically significant Islamic site visited by pilgrims for prayer and blessings.",
+                location: "خيبر",
+                category: "heritage",
+                image: "atlasimges/c6.jpg"
+            },
+            {
+                id: 38,
+                nameAr: "عين علي",
+                nameEn: "Ali Spring",
+                periodAr: "ينبوع أثري",
+                periodEn: "Archaeological Spring",
+                descriptionAr: "تنسب إلى علي بن أبي طالب رضي الله عنه لارتباطها بأحداث فتح خيبر. تتميز بموقعها بين الصخور البازلتية، في مشهد يجمع بين الماء العذب والحجر الأسود.",
+                descriptionEn: "Attributed to Ali ibn Abi Talib (may Allah be pleased with him) due to its connection to the events of the conquest of Khaybar. Characterized by its location among basalt rocks, in a scene combining fresh water and black stone.",
+                location: "خيبر",
+                category: "heritage",
+                image: "atlasimges/c7.jpg"
+            }
+        ];
+
+        // متغيرات الحالة
+        let currentLang = 'ar';
+        let currentFilter = 'all';
+
+        // ==================== دوال التبديل والتحديث ====================
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            updateUILanguage();
+            renderFilters();
+            renderStats();
+            renderCards();
+        }
+
+        function updateUILanguage() {
+            const title = document.getElementById('page-title');
+            const subtitle = document.getElementById('page-subtitle');
+            const langToggle = document.getElementById('lang-toggle');
+            const homeBtn = document.getElementById('home-btn');
+            const footer = document.getElementById('footer-text');
+
+            if (currentLang === 'ar') {
+                title.textContent = 'أطلس خيبر';
+                subtitle.textContent = '38 موقعاً تراثياً من عصور ما قبل التاريخ حتى العصر الإسلامي';
+                langToggle.textContent = 'English';
+                homeBtn.textContent = 'الصفحة الرئيسية';
+                footer.textContent = 'جميع الحقوق محفوظة © 2026 - جامعة الملك سعود- رسالة ماجستير | خيبر: 300,000 عام من التاريخ';
+            } else {
+                title.textContent = 'Khaybar Atlas';
+                subtitle.textContent = '38 Heritage Sites from Prehistory to the Islamic Era';
+                langToggle.textContent = 'العربية';
+                homeBtn.textContent = 'Home';
+                footer.textContent = 'All Rights Reserved © 2026 - Saudi Heritage Authority | Khaybar: 300,000 Years of History';
+            }
+        }
+
+        function renderFilters() {
+            const container = document.getElementById('filter-buttons');
+            const filters = [
+                { value: 'all', labelAr: 'جميع المواقع (38)', labelEn: 'All Sites (38)' },
+                { value: 'islamic', labelAr: '🏰 قلاع وحصون إسلامية', labelEn: '🏰 Islamic Forts' },
+                { value: 'ancient', labelAr: '🏺 مواقع أثرية قديمة', labelEn: '🏺 Ancient Sites' },
+                { value: 'natural', labelAr: '🌋 معالم طبيعية', labelEn: '🌋 Natural Landmarks' },
+                { value: 'heritage', labelAr: '🕌 تراث وثقافة', labelEn: '🕌 Heritage & Culture' }
+            ];
+            
+            container.innerHTML = '';
+            filters.forEach(f => {
+                const btn = document.createElement('button');
+                btn.className = `filter-btn ${currentFilter === f.value ? 'active' : ''}`;
+                btn.setAttribute('data-filter', f.value);
+                btn.textContent = currentLang === 'ar' ? f.labelAr : f.labelEn;
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = f.value;
+                    renderCards();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStats() {
+            const container = document.getElementById('stats-bar');
+            const islamicCount = landmarks.filter(l => l.category === 'islamic').length;
+            const ancientCount = landmarks.filter(l => l.category === 'ancient').length;
+            const naturalCount = landmarks.filter(l => l.category === 'natural').length;
+            const heritageCount = landmarks.filter(l => l.category === 'heritage').length;
+            
+            if (currentLang === 'ar') {
+                container.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-number">38</div>
+                        <div class="stat-label">إجمالي المواقع</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${islamicCount}</div>
+                        <div class="stat-label">قلاع وحصون</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${ancientCount}</div>
+                        <div class="stat-label">مواقع أثرية</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${naturalCount}</div>
+                        <div class="stat-label">معالم طبيعية</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${heritageCount}</div>
+                        <div class="stat-label">تراث وثقافة</div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-number">38</div>
+                        <div class="stat-label">Total Sites</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${islamicCount}</div>
+                        <div class="stat-label">Islamic Forts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${ancientCount}</div>
+                        <div class="stat-label">Ancient Sites</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${naturalCount}</div>
+                        <div class="stat-label">Natural</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${heritageCount}</div>
+                        <div class="stat-label">Heritage</div>
+                    </div>
+                `;
+            }
+        }
+
+        function getCategoryClass(category) {
+            if (category === 'islamic') return 'badge-islamic';
+            if (category === 'ancient') return 'badge-ancient';
+            if (category === 'natural') return 'badge-natural';
+            return 'badge-heritage';
+        }
+
+        function getCategoryText(category) {
+            if (currentLang === 'ar') {
+                if (category === 'islamic') return '🏰 حصن إسلامي';
+                if (category === 'ancient') return '🏺 موقع أثري قديم';
+                if (category === 'natural') return '🌋 معلم طبيعي';
+                return '🕌 تراث وثقافة';
+            } else {
+                if (category === 'islamic') return '🏰 Islamic Fort';
+                if (category === 'ancient') return '🏺 Ancient Site';
+                if (category === 'natural') return '🌋 Natural Landmark';
+                return '🕌 Heritage & Culture';
+            }
+        }
+
+        function renderCards() {
+            const container = document.getElementById('cards-container');
+            const filtered = currentFilter === 'all' ? landmarks : landmarks.filter(l => l.category === currentFilter);
+            
+            container.innerHTML = '';
+            
+            filtered.forEach(landmark => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const categoryText = getCategoryText(landmark.category);
+                const categoryClass = getCategoryClass(landmark.category);
+                const locationLabel = currentLang === 'ar' ? 'الموقع' : 'Location';
+                const title = currentLang === 'ar' ? landmark.nameAr : landmark.nameEn;
+                const period = currentLang === 'ar' ? landmark.periodAr : landmark.periodEn;
+                const description = currentLang === 'ar' ? landmark.descriptionAr : landmark.descriptionEn;
+                
+                card.innerHTML = `
+                    <div class="card-image-container">
+                        <img src="${landmark.image}" 
+                             alt="${title}" 
+                             class="card-image"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='atlasimges/default.jpg';">
+                    </div>
+                    <div class="card-content">
+                        <div class="category-badge ${categoryClass}">${categoryText}</div>
+                        <h2 class="card-title">${title}</h2>
+                        <div class="card-period">${period}</div>
+                        <p class="card-description">${description}</p>
+                        <div class="card-metadata">
+                            <span>📍 ${locationLabel}: ${landmark.location}</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // ==================== تهيئة الصفحة ====================
+        renderFilters();
+        renderStats();
+        renderCards();
+        updateUILanguage();
+    </script>
+</body>
+</html>
