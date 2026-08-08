@@ -18,7 +18,6 @@
             padding: 20px;
         }
 
-        /* شريط التنقل العلوي (Navbar) */
         .navbar {
             background: rgba(44, 30, 14, 0.95);
             backdrop-filter: blur(10px);
@@ -68,7 +67,6 @@
             cursor: pointer;
         }
 
-        /* رأس الصفحة */
         .header {
             background: linear-gradient(45deg, #5c3e1f, #8b5a2b);
             color: white;
@@ -94,7 +92,6 @@
             font-size: 1.1rem;
         }
 
-        /* أزرار التصنيف */
         .filter-section {
             margin-bottom: 25px;
         }
@@ -126,7 +123,6 @@
             box-shadow: 0 0 10px rgba(255, 217, 102, 0.3);
         }
 
-        /* عداد المواقع */
         .stats-bar {
             background: rgba(44, 30, 14, 0.8);
             padding: 15px 25px;
@@ -156,7 +152,6 @@
             font-size: 1rem;
         }
 
-        /* شبكة البطاقات */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -308,6 +303,90 @@
             accent-color: #2e7d32;
         }
 
+        /* ===== بطاقة الطقس ===== */
+        .weather-card {
+            background: linear-gradient(145deg, #2b3a4a, #1f2c3a);
+            border-radius: 30px;
+            padding: 20px 25px;
+            margin: 25px 0 30px 0;
+            border: 1px solid #5f7a8c;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: 0.3s;
+            color: #f0f4f8;
+        }
+
+        .weather-card:hover {
+            border-color: #ffb347;
+            box-shadow: 0 0 15px rgba(255, 179, 71, 0.2);
+        }
+
+        .weather-icon-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .weather-icon {
+            font-size: 3.8rem;
+            line-height: 1;
+        }
+
+        .weather-temp {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffd966;
+        }
+
+        .weather-desc {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .weather-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 30px;
+            background: rgba(255,255,255,0.06);
+            padding: 10px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .weather-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .weather-detail-item span:first-child {
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        .weather-detail-item strong {
+            color: #ffd966;
+            font-weight: 600;
+        }
+
+        .weather-update {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-top: 6px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .weather-error {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
         /* قسم مخطط الرحلة */
         .trip-planner-section {
             margin-top: 50px;
@@ -455,6 +534,17 @@
             .card-title {
                 font-size: 1.4rem;
             }
+            .weather-card {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .weather-icon-area {
+                justify-content: center;
+            }
+            .weather-details {
+                justify-content: center;
+            }
         }
     </style>
 </head>
@@ -478,6 +568,23 @@
     </div>
 
     <div class="stats-bar" id="statsBar"></div>
+
+    <!-- ===== بطاقة الطقس ===== -->
+    <div class="weather-card" id="weatherCard">
+        <div class="weather-icon-area">
+            <div class="weather-icon" id="weatherIcon">⏳</div>
+            <div>
+                <div class="weather-temp" id="weatherTemp">--°C</div>
+                <div class="weather-desc" id="weatherDesc">جاري التحميل...</div>
+            </div>
+        </div>
+        <div class="weather-details">
+            <div class="weather-detail-item"><span>💧 الرطوبة</span> <strong id="weatherHumidity">--%</strong></div>
+            <div class="weather-detail-item"><span>💨 الرياح</span> <strong id="weatherWind">-- كم/س</strong></div>
+            <div class="weather-detail-item"><span>🌡️ المحسوسة</span> <strong id="weatherFeels">--°</strong></div>
+        </div>
+        <div class="weather-update" id="weatherUpdate">⏳ جاري التحديث...</div>
+    </div>
 
     <div class="cards-grid" id="cardsContainer"></div>
 
@@ -507,7 +614,6 @@
     <script>
         // ============================================================
         // قاعدة البيانات الشاملة - جميع مواقع خيبر (38 موقعاً)
-        // زر الخريطة يبحث باستخدام الاسم + "خيبر" للحصول على موقع حقيقي
         // ============================================================
 
         const landmarks = [
@@ -557,7 +663,97 @@
             { id:38, nameAr:"عين علي", nameEn:"Ali Spring", searchQueryAr:"عين علي خيبر", searchQueryEn:"Ali Spring Khaybar", periodAr:"ينبوع أثري", periodEn:"Archaeological Spring", descriptionAr:"تنسب إلى علي بن أبي طالب رضي الله عنه لارتباطها بأحداث فتح خيبر. تتميز بموقعها بين الصخور البازلتية.", descriptionEn:"Attributed to Ali ibn Abi Talib (may Allah be pleased with him) due to its connection to the events of the conquest of Khaybar.", location:"خيبر", category:"heritage", image:"atlasimges/c7.jpg" }
         ];
 
+        // ============================================================
+        // جلب الطقس الحقيقي من Open-Meteo (مجاني - لا يحتاج مفتاح)
+        // ============================================================
+        async function fetchRealWeather() {
+            const weatherIcon = document.getElementById('weatherIcon');
+            const weatherTemp = document.getElementById('weatherTemp');
+            const weatherDesc = document.getElementById('weatherDesc');
+            const weatherHumidity = document.getElementById('weatherHumidity');
+            const weatherWind = document.getElementById('weatherWind');
+            const weatherFeels = document.getElementById('weatherFeels');
+            const weatherUpdate = document.getElementById('weatherUpdate');
+
+            try {
+                // إحداثيات خيبر: خط العرض 25.7، خط الطول 39.3
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=25.7&longitude=39.3&current_weather=true&hourly=relative_humidity_2m&timezone=auto`;
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // استخراج البيانات
+                const current = data.current_weather;
+                const temperature = Math.round(current.temperature);
+                const windSpeed = Math.round(current.windspeed);
+                const weatherCode = current.weathercode;
+                
+                // الحصول على الرطوبة من البيانات الساعية (أقرب ساعة)
+                const now = new Date();
+                const hour = now.getHours();
+                const humidity = data.hourly.relative_humidity_2m[hour] || '--';
+                
+                // تحويل رمز الطقس إلى وصف وإيموجي
+                const weatherInfo = getWeatherInfo(weatherCode);
+                
+                weatherIcon.textContent = weatherInfo.emoji;
+                weatherTemp.textContent = `${temperature}°C`;
+                weatherDesc.textContent = weatherInfo.description;
+                weatherHumidity.textContent = `${humidity}%`;
+                weatherWind.textContent = `${windSpeed} كم/س`;
+                weatherFeels.textContent = `${temperature}°`; // Open-Meteo لا يوفر درجة محسوسة، نستخدم نفس درجة الحرارة
+                
+                const nowTime = new Date();
+                const timeStr = nowTime.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+                weatherUpdate.textContent = `🔄 تم التحديث الساعة ${timeStr}`;
+                
+            } catch (error) {
+                console.error('خطأ في جلب الطقس:', error);
+                weatherIcon.textContent = '⚠️';
+                weatherTemp.textContent = '--°C';
+                weatherDesc.textContent = 'تعذر جلب البيانات';
+                weatherHumidity.textContent = '--%';
+                weatherWind.textContent = '-- كم/س';
+                weatherFeels.textContent = '--°';
+                weatherUpdate.textContent = '❌ خطأ في الاتصال بالخادم';
+            }
+        }
+
+        // دالة تحويل رمز الطقس من Open-Meteo إلى وصف وإيموجي
+        function getWeatherInfo(code) {
+            const weatherCodes = {
+                0: { emoji: '☀️', description: 'صافٍ' },
+                1: { emoji: '🌤️', description: 'غائم جزئياً' },
+                2: { emoji: '⛅', description: 'غائم متقطع' },
+                3: { emoji: '☁️', description: 'غائم' },
+                45: { emoji: '🌫️', description: 'ضباب' },
+                48: { emoji: '🌫️', description: 'ضباب متجمد' },
+                51: { emoji: '🌦️', description: 'رذاذ خفيف' },
+                53: { emoji: '🌧️', description: 'رذاذ متوسط' },
+                55: { emoji: '🌧️', description: 'رذاذ كثيف' },
+                61: { emoji: '🌦️', description: 'مطر خفيف' },
+                63: { emoji: '🌧️', description: 'مطر متوسط' },
+                65: { emoji: '🌧️', description: 'مطر غزير' },
+                71: { emoji: '❄️', description: 'ثلج خفيف' },
+                73: { emoji: '❄️', description: 'ثلج متوسط' },
+                75: { emoji: '❄️', description: 'ثلج كثيف' },
+                80: { emoji: '🌧️', description: 'زخات مطر' },
+                81: { emoji: '🌧️', description: 'زخات مطر متوسطة' },
+                82: { emoji: '🌧️', description: 'زخات مطر غزيرة' },
+                95: { emoji: '⛈️', description: 'عاصفة رعدية' },
+                96: { emoji: '⛈️', description: 'عاصفة رعدية مع بَرَد' },
+                99: { emoji: '⛈️', description: 'عاصفة رعدية شديدة مع بَرَد' }
+            };
+            return weatherCodes[code] || { emoji: '🌤️', description: 'غير معروف' };
+        }
+
+        // ============================================================
         // متغيرات الحالة
+        // ============================================================
         let currentLang = 'ar';
         let currentFilter = 'all';
         let selectedSites = new Set();
@@ -565,7 +761,7 @@
         // تحديث واجهة المستخدم حسب اللغة
         function updateUILanguage() {
             document.getElementById('pageTitle').innerText = currentLang === 'ar' ? 'أطلس خيبر' : 'Khaybar Atlas';
-            document.getElementById('pageSubtitle').innerHTML = currentLang === 'ar' ? '37 موقعاً تراثياً من عصور ما قبل التاريخ حتى العصر الإسلامي' : '38 Heritage Sites from Prehistory to the Islamic Era';
+            document.getElementById('pageSubtitle').innerHTML = currentLang === 'ar' ? '38 موقعاً تراثياً من عصور ما قبل التاريخ حتى العصر الإسلامي' : '38 Heritage Sites from Prehistory to the Islamic Era';
             document.getElementById('langToggleBtn').innerText = currentLang === 'ar' ? 'English' : 'العربية';
             document.getElementById('homeLink').innerHTML = currentLang === 'ar' ? '🏠 الصفحة الرئيسية' : '🏠 Home';
             document.getElementById('infoLink').innerHTML = currentLang === 'ar' ? '📄 معلومات الرسالة' : '📄 Thesis Info';
@@ -587,7 +783,7 @@
 
         function renderFilters() {
             const filters = [
-                { value:'all', labelAr:'جميع المواقع (37)', labelEn:'All Sites (37)' },
+                { value:'all', labelAr:'جميع المواقع (38)', labelEn:'All Sites (38)' },
                 { value:'islamic', labelAr:'🏰 قلاع وحصون إسلامية', labelEn:'🏰 Islamic Forts' },
                 { value:'ancient', labelAr:'🏺 مواقع أثرية قديمة', labelEn:'🏺 Ancient Sites' },
                 { value:'natural', labelAr:'🌋 معالم طبيعية', labelEn:'🌋 Natural Landmarks' },
@@ -616,7 +812,7 @@
             const container = document.getElementById('statsBar');
             if(currentLang === 'ar') {
                 container.innerHTML = `
-                    <div class="stat-item"><div class="stat-number">37</div><div class="stat-label">إجمالي المواقع</div></div>
+                    <div class="stat-item"><div class="stat-number">38</div><div class="stat-label">إجمالي المواقع</div></div>
                     <div class="stat-item"><div class="stat-number">${islamicCount}</div><div class="stat-label">قلاع وحصون</div></div>
                     <div class="stat-item"><div class="stat-number">${ancientCount}</div><div class="stat-label">مواقع أثرية</div></div>
                     <div class="stat-item"><div class="stat-number">${naturalCount}</div><div class="stat-label">معالم طبيعية</div></div>
@@ -739,7 +935,6 @@
                 currentTime = endTime;
             }
             
-            // بناء رابط خرائط جوجل للمسار باستخدام البحث بالاسم
             const waypoints = selected.slice(1, -1).map(s => currentLang === 'ar' ? s.searchQueryAr : s.searchQueryEn).join('|');
             const originQuery = encodeURIComponent(currentLang === 'ar' ? selected[0].searchQueryAr : selected[0].searchQueryEn);
             const destQuery = encodeURIComponent(currentLang === 'ar' ? selected[selected.length-1].searchQueryAr : selected[selected.length-1].searchQueryEn);
@@ -752,19 +947,21 @@
             container.innerHTML = `
                 <h3 style="color:#5c3e1f; margin-bottom:15px;">📅 ${currentLang === 'ar' ? 'جدول الزيارة المقترح' : 'Proposed Itinerary'} (${selected.length} ${currentLang === 'ar' ? 'موقع' : 'sites'})</h3>
                 <table class="itinerary-table">
-                    <thead></tr><th>#</th><th>${currentLang === 'ar' ? 'المعلم' : 'Site'}</th><th>${currentLang === 'ar' ? 'المدة المقترحة' : 'Duration'}</th><th>${currentLang === 'ar' ? 'الوقت التقريبي' : 'Time Slot'}</th></tr></thead>
+                    <thead><tr><th>#</th><th>${currentLang === 'ar' ? 'المعلم' : 'Site'}</th><th>${currentLang === 'ar' ? 'المدة المقترحة' : 'Duration'}</th><th>${currentLang === 'ar' ? 'الوقت التقريبي' : 'Time Slot'}</th></tr></thead>
                     <tbody>
                         ${itinerary.map((item, idx) => `<tr><td>${idx+1}</td><td>${item.name}</td><td>${item.duration}</td><td>${item.timeSlot}</td></tr>`).join('')}
                     </tbody>
                 </table>
-                <a href="${mapsUrl}" target="_blank" class="map-route-link">🗺️ ${currentLang === 'ar' ? 'عرض المسار ' : 'View Real Route on Google Maps'}</a>
-                <p style="margin-top:15px; color:#7e5a3a; font-size:0.85rem;">📍 ${currentLang === 'ar' ? 'الرابط يفتح مساراً يبدأ من أول موقع وينتهي بآخر موقع مع جميع الوجهات المتوسطة  ' : 'Link opens route from first to last site with all waypoints (search by name)'}</p>
+                <a href="${mapsUrl}" target="_blank" class="map-route-link">🗺️ ${currentLang === 'ar' ? 'عرض المسار' : 'View Real Route on Google Maps'}</a>
+                <p style="margin-top:15px; color:#7e5a3a; font-size:0.85rem;">📍 ${currentLang === 'ar' ? 'الرابط يفتح مساراً يبدأ من أول موقع وينتهي بآخر موقع مع جميع الوجهات المتوسطة' : 'Link opens route from first to last site with all waypoints (search by name)'}</p>
             `;
             container.style.display = 'block';
             container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // الأحداث
+        // ============================================================
+        // الأحداث والتهيئة
+        // ============================================================
         document.getElementById('langToggleBtn').addEventListener('click', () => {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
             document.documentElement.lang = currentLang;
@@ -787,8 +984,10 @@
         renderCards();
         updateSelectedCounterText();
         
-  
+        // جلب الطقس الحقيقي عند تحميل الصفحة
+        fetchRealWeather();
+        // تحديث الطقس كل 5 دقائق
+        setInterval(fetchRealWeather, 300000);
     </script>
 </body>
 </html>
-
